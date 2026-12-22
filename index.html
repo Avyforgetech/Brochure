@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avyforge Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07101f;--ink:#e8eef7;--muted:#9fb3cf;--line:rgba(140,180,240,.28);--accent:#e8892b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{width:100%;max-width:1240px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 20px 8px}
+.top img{height:44px;width:auto;display:block}
+.top h1{margin:0;font:500 15px/1.3 'Space Grotesk',sans-serif;color:var(--muted)}
+</style>
+<header class="top">
+  <img src="logo-white.png" alt="Avyforge Technologies">
+  <h1>Company brochure</h1>
+</header>
+
+<style>
+.stage{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:12px 16px;background:radial-gradient(ellipse at 50% 50%,rgba(21,101,192,.28),transparent 65%)}
+.book{position:relative;perspective:2800px;transition:transform .9s cubic-bezier(.645,.045,.355,1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.book::after{content:"";position:absolute;inset:auto 6% -26px;height:26px;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff center/cover no-repeat;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.face.back{transform:rotateY(180deg)}
+.face.front::after,.face.back::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.front::after{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 7%)}
+.face.back::after{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,0) 7%)}
+.hit{position:absolute;top:0;bottom:0;width:50%;background:none;border:0;padding:0;z-index:40}
+.hit.l{left:0;cursor:w-resize}.hit.r{right:0;cursor:e-resize}
+</style>
+<main class="stage">
+  <div class="book" id="book" aria-roledescription="flipbook">
+    <div class="leaf" id="leaf0"><div class="face front" style="background-image:url(pages/p1.jpg)" role="img" aria-label="Page 1, cover"></div><div class="face back" style="background-image:url(pages/p2.jpg)" role="img" aria-label="Page 2, who we are"></div></div>
+    <div class="leaf" id="leaf1"><div class="face front" style="background-image:url(pages/p3.jpg)" role="img" aria-label="Page 3, products"></div><div class="face back" style="background-image:url(pages/p4.jpg)" role="img" aria-label="Page 4, back cover"></div></div>
+    <button class="hit l" id="hitL" aria-label="Previous page"></button>
+    <button class="hit r" id="hitR" aria-label="Next page"></button>
+  </div>
+</main>
+
+<style>
+.bar{width:100%;max-width:1240px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;padding:10px 20px 22px}
+.nav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(120,170,255,.08);display:grid;place-items:center}
+.nav:hover{background:rgba(120,170,255,.2)}
+.nav:disabled{opacity:.35;cursor:default}
+.where{min-width:150px;text-align:center;font:500 15px 'Space Grotesk',sans-serif}
+.dots{display:flex;gap:6px}
+.dots span{width:28px;height:3px;border-radius:2px;background:var(--line)}
+.dots span.on{background:var(--accent)}
+.hint{width:100%;text-align:center;color:var(--muted);font-size:13px}
+</style>
+<footer class="bar">
+  <button class="nav" id="prev" aria-label="Previous page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="where" id="where" aria-live="polite">Cover</div><div class="dots" id="dots" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <button class="nav" id="next" aria-label="Next page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="hint">Click the page, swipe, or use the arrow keys to turn</div>
+</footer>
+
+<script>
+{
+  const book = document.getElementById('book');
+  const leaves = [document.getElementById('leaf0'), document.getElementById('leaf1')];
+  const labels = ['Cover', 'Pages 2–3', 'Back cover'];
+  const dots = [...document.querySelectorAll('#dots span')];
+  let n = 0;
+
+  const size = () => {
+    const vw = innerWidth, vh = innerHeight;
+    const byH = (vh - 190) / 1.4144;
+    const byW = (vw - 32) / 2;
+    const w = Math.max(140, Math.min(byH, byW, 620));
+    book.style.width = 2 * w + 'px';
+    book.style.height = w * 1.4144 + 'px';
+  };
+
+  let moving = null, swiped = 0;
+  const render = () => {
+    leaves.forEach((lf, i) => {
+      const f = i < n;
+      lf.classList.toggle('flipped', f);
+      lf.style.zIndex = lf === moving ? 30 : f ? 1 + i : 10 - i;
+    });
+    book.style.transform = n === 0 ? 'translateX(-25%)' : n === 2 ? 'translateX(25%)' : 'none';
+    document.getElementById('where').textContent = labels[n];
+    dots.forEach((d, i) => d.classList.toggle('on', i <= n));
+    document.getElementById('prev').disabled = n === 0;
+    document.getElementById('next').disabled = n === 2;
+    document.getElementById('hitL').hidden = n === 0;
+    document.getElementById('hitR').hidden = n === 2;
+  };
+
+  const go = d => {
+    const m = Math.max(0, Math.min(2, n + d));
+    if (m === n) return;
+    const lf = leaves[d > 0 ? n : m];
+    moving = lf;
+    n = m;
+    render();
+    const done = () => { if (moving === lf) { moving = null; render(); } };
+    lf.addEventListener('transitionend', done, { once: true });
+    setTimeout(done, 1100);
+  };
+
+  document.getElementById('next').addEventListener('click', () => go(1));
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('hitR').addEventListener('click', () => { if (Date.now() - swiped > 400) go(1); });
+  document.getElementById('hitL').addEventListener('click', () => { if (Date.now() - swiped > 400) go(-1); });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(-1);
+  });
+  let sx = null;
+  book.addEventListener('pointerdown', e => { sx = e.clientX; });
+  book.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) { swiped = Date.now(); go(dx < 0 ? 1 : -1); }
+  });
+  const ro = new ResizeObserver(size);
+  ro.observe(document.body);
+  size();
+  render();
+}
+</script>
+</body>
+</html>
